@@ -19,6 +19,8 @@ while IFS= read -r -d '' file; do
   mkdir -p "$(dirname "$dest")"
   # shell.json is edited live (plugins, bar layout): only seed it.
   [[ $rel == pomme/shell.json && -f $dest ]] && continue
+  # Zed is set up by install/zed.sh (only seeds, never overwrites).
+  [[ $rel == zed/* ]] && continue
   if [[ -f $dest ]] && ! cmp -s "$file" "$dest"; then
     cp "$dest" "$dest.bak-$stamp"
   fi

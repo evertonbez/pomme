@@ -9,6 +9,7 @@ O pomme parte de um Fedora comum (Workstation, com GNOME) e deixa a máquina com
 - **24 temas** do Omarchy, com seletor (Super+Ctrl+T) e o [Aether](https://github.com/omacom/aether) para criar temas a partir de um papel de parede.
 - **Plugins do marketplace do Omarchy** funcionando sem mudanças (System Monitor, Lock Clock e SSHDrops já vêm instalados).
 - **Menu adaptado ao Fedora**: instalar e remover pacotes (dnf), Flatpaks (Flathub) e web apps; atualizar o sistema e o firmware; snapshots (snapper).
+- **Zed** como editor padrão, com as configurações salvas no repositório e um tema que acompanha o tema do pomme.
 - **Apps**: Chrome, Ghostty, Kitty, Alacritty, Docker, LocalSend, Pinta, Satty; Node e Claude Code pelo mise; terminal com starship, zoxide, eza, fzf e bat.
 - **Login como no Omarchy**: depois da senha do disco, entra sozinho e abre na tela de bloqueio (greetd).
 

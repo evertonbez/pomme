@@ -1,0 +1,65 @@
+// Configuração do Zed: ponto de partida do pomme (config/zed no repositório).
+// O install/zed.sh só copia se você ainda não tiver ~/.config/zed/settings.json.
+{
+  // Tema (use "Pomme" para seguir o tema ativo do pomme — hook theme-set.d/zed-theme)
+  "theme": {
+    "mode": "system",
+    "light": "One Light",
+    "dark": "Min Dark (Solid)"
+  },
+  "icon_theme": {
+    "mode": "light",
+    "light": "Material Icon Theme",
+    "dark": "Material Icon Theme"
+  },
+
+  // Extensões instaladas automaticamente em qualquer máquina com esta config
+  "auto_install_extensions": {
+    "oxc": true,
+    "lumin-theme": true,
+    "colored-zed-icons-theme": true,
+    "git-firefly": true,
+    "html": true,
+  },
+
+  // Fontes (mesma fonte monoespaçada do pomme)
+  "buffer_font_family": "JetBrainsMono Nerd Font",
+  "buffer_font_size": 16,
+  "buffer_line_height": "comfortable",
+  "ui_font_size": 17,
+
+  // Editor
+  "tab_size": 2,
+  "format_on_save": "on",
+  "ensure_final_newline_on_save": true,
+  "remove_trailing_whitespace_on_save": true,
+  "autosave": "on_focus_change",
+  "soft_wrap": "editor_width",
+  "show_whitespaces": "selection",
+  "cursor_blink": false,
+  "relative_line_numbers": false,
+  "inlay_hints": { "enabled": false },
+  "indent_guides": { "enabled": true },
+  "git": {
+    "inline_blame": { "enabled": true },
+  },
+
+  // Sessão e painéis
+  "restore_on_startup": "last_session",
+  "project_panel": { "dock": "left" },
+  "outline_panel": { "dock": "right" },
+
+  // Terminal integrado
+  "terminal": {
+    "font_family": "JetBrainsMono Nerd Font",
+    "font_size": 14,
+    "shell": "system",
+    "working_directory": "current_project_directory",
+  },
+
+  // Privacidade
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false,
+  },
+}

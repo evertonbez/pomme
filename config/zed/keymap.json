@@ -1,0 +1,11 @@
+// Atalhos personalizados do Zed — iniciais do pomme (config/zed no repositório)
+// Referência: https://zed.dev/docs/key-bindings
+[
+  {
+    "context": "Workspace",
+    "bindings": {
+      // Abre/fecha o terminal integrado
+      "ctrl-'": "terminal_panel::ToggleFocus"
+    }
+  }
+]

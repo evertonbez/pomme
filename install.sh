@@ -30,6 +30,7 @@ fi
 step "Hyprland";               bash "$POMME_PATH/install/hyprland.sh"
 step "Desktop (Quickshell)";   bash "$POMME_PATH/install/shell.sh"
 step "Apps e ferramentas";     bash "$POMME_PATH/install/apps.sh"
+step "Zed (editor)";           bash "$POMME_PATH/install/zed.sh"
 step "Plugins da comunidade";  bash "$POMME_PATH/install/plugins.sh"
 step "Aether (gerador de temas)"; bash "$POMME_PATH/install/aether.sh"
 step "Papéis de parede dos temas"

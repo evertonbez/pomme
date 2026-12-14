@@ -1,0 +1,3 @@
+#!/bin/bash
+# Regenera o tema "Pomme" do Zed a partir do tema ativo.
+exec python3 "${POMME_PATH:-$HOME/.local/share/pomme}/default/zed/pomme-theme.py"
