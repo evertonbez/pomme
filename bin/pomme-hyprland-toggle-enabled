@@ -1,0 +1,6 @@
+#!/bin/bash
+
+# pomme:summary=Check if a Hyprland toggle is currently enabled.
+# pomme:args=<flag-name>
+
+[[ -f "$HOME/.local/state/pomme/toggles/hypr/$1.lua" ]]

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "pomme.dev-gallery",
+  "name": "Dev gallery",
+  "version": "1.0.0",
+  "author": "Pomme",
+  "description": "Visual reference for pomme-shell common UI components. Summon with: pomme-shell shell summon pomme.dev-gallery '{}' (or run: pomme dev ui-preview).",
+  "kinds": [
+    "panel"
+  ],
+  "entryPoints": {
+    "panel": "GalleryPanel.qml"
+  }
+}

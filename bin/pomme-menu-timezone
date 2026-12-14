@@ -1,0 +1,12 @@
+#!/bin/bash
+
+# pomme:summary=Select and set the system timezone
+# pomme:group=menu
+# pomme:name=timezone
+
+set -e
+
+timezone=$(timedatectl list-timezones | pomme-menu-select "$(pomme-i18n timezone.setTitle)" -- --width 520 --maxheight 520) || exit 1
+sudo timedatectl set-timezone "$timezone"
+pomme-shell -q pomme.clock refresh
+pomme-notification-send "$(pomme-i18n timezone.changed "$timezone")"

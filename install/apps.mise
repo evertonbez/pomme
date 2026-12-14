@@ -1,0 +1,5 @@
+# Fase 5: ferramentas globais instaladas pelo mise
+node@lts
+claude@latest
+npm:@playwright/cli@latest
+github:Satty-org/Satty@latest

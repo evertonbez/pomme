@@ -1,0 +1,6 @@
+#!/bin/bash
+
+# pomme:summary=Focus Claude Code's floating window, or open it
+# The bar's robot and Super + Shift + Ctrl + A run this.
+
+exec pomme-launch-or-focus "org\\.pomme\\.agent" -- pomme-agent

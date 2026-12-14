@@ -1,0 +1,6 @@
+#!/bin/bash
+
+# pomme:summary=Toggle notification do-not-disturb mode
+
+state=$(pomme-shell notifications toggleDnd 2>/dev/null || echo "")
+pomme-shell -q pomme.indicators refresh

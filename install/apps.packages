@@ -1,0 +1,45 @@
+# Fase 5: apps e ferramentas escolhidos.
+
+# Terminal e shell
+starship
+zoxide
+eza
+fzf
+fd-find
+bat
+ripgrep
+tldr
+fastfetch
+gum
+btop
+tmux
+alacritty
+ghostty
+kitty
+
+# Desenvolvimento
+mise
+moby-engine
+docker-compose
+docker-buildx
+git
+
+# Navegador (repositório google-chrome do Fedora)
+google-chrome-stable
+
+# Captura e mídia (ffmpeg completo e driver de vídeo Intel vêm do RPM Fusion)
+gpu-screen-recorder
+yt-dlp
+intel-media-driver
+
+# Sistema
+cups
+system-config-printer
+bluez
+gvfs-mtp
+gvfs-smb
+
+# Menu: OCR (Trigger > Capture > Text) e QR code
+tesseract
+tesseract-langpack-por
+zbar

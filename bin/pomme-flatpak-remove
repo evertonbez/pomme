@@ -1,0 +1,14 @@
+#!/bin/bash
+
+# pomme:summary=Pick installed Flatpak apps with fzf and uninstall them
+
+picked=$(flatpak list --app --columns=application,name |
+  fzf --multi --delimiter=$'\t' --with-nth=2,1 \
+    --header='Enter: remover   tab: marcar vários' \
+    --color 'pointer:red,marker:red' |
+  cut -f1)
+[[ -n $picked ]] || exit 130
+
+mapfile -t apps <<<"$picked"
+flatpak uninstall -y "${apps[@]}"
+flatpak uninstall -y --unused

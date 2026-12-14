@@ -1,0 +1,37 @@
+#!/bin/bash
+
+# pomme:summary=Pick how dates, times, numbers and units are written
+# pomme:group=menu
+# pomme:name=region
+
+set -euo pipefail
+
+current=$(pomme-region-formats)
+icon=󰃰
+
+# Each row shows a sample, so the choice is made by what it looks like.
+mark() {
+  if [[ $1 == "$current" ]]; then
+    echo "✓"
+  else
+    echo "$icon"
+  fi
+}
+
+same_label=$(pomme-i18n region.sameAsLanguage)
+same_sample=$(jq -r --arg locale "$(pomme-language locale)" '.[$locale] // empty' "$POMME_PATH/default/i18n/format-samples.json")
+
+rows=("$(mark default)"$'\t'"$same_label"$'\t'"$same_sample")
+declare -A codes
+while IFS=$'\t' read -r code name sample; do
+  rows+=("$(mark "$code")"$'\t'"$name"$'\t'"$sample")
+  codes["$name"$'\t'"$sample"]=$code
+done < <(pomme-region-formats list)
+
+selection=$(printf '%s\n' "${rows[@]}" | pomme-menu-select "$(pomme-i18n region.formatsTitle)" -- --width 520 --maxheight 520) || exit 0
+
+if [[ ${selection%%$'\t'*} == "$same_label" ]]; then
+  pomme-region-formats default
+elif [[ -n ${codes[$selection]:-} ]]; then
+  pomme-region-formats "${codes[$selection]}"
+fi

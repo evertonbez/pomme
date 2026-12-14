@@ -1,0 +1,6 @@
+#!/bin/bash
+
+# pomme:summary=Enable, disable, or toggle the touch functionality of the screen
+# pomme:args=[on|off|toggle]
+
+exec pomme-toggle-input-device touchscreen "${1:-toggle}"

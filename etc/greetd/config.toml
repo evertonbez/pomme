@@ -1,0 +1,13 @@
+# pomme: login screen. At boot greetd logs __USER__ in by itself (the disk
+# password already identified them) and the session opens on pomme's lock
+# screen. After a logout, tuigreet asks for user and password as usual.
+[terminal]
+vt = 1
+
+[initial_session]
+command = "/usr/local/bin/pomme-autologin-session"
+user = "__USER__"
+
+[default_session]
+command = "tuigreet --time --remember --asterisks --greeting 'pomme' --cmd 'uwsm start -- hyprland-uwsm.desktop'"
+user = "greetd"

@@ -1,0 +1,29 @@
+#!/bin/bash
+
+# pomme:summary=Link pomme's agent skills into Claude Code and ~/.agents
+# pomme:hidden=true
+# Every skill in default/agents/skills is linked into each agent's skills
+# folder. A folder or link of the user's own by the same name wins, and links
+# to skills pomme no longer ships are removed.
+
+set -euo pipefail
+
+skills="${POMME_PATH:-$HOME/.local/share/pomme}/default/agents/skills"
+[[ -d $skills ]] || { echo "No agent skills in $skills" >&2; exit 1; }
+
+for dir in "$HOME/.claude/skills" "$HOME/.agents/skills"; do
+  mkdir -p "$dir"
+  for link in "$dir"/*; do
+    [[ -L $link ]] || continue
+    target=$(readlink "$link")
+    [[ $target == */default/agents/skills/* && ! -d $skills/${link##*/} ]] && rm "$link"
+  done
+  for skill in "$skills"/*/; do
+    skill=${skill%/}
+    link="$dir/${skill##*/}"
+    if [[ -e $link || -L $link ]] && ! [[ -L $link && $(readlink "$link") == */default/agents/skills/* ]]; then
+      continue
+    fi
+    ln -sfn "$skill" "$link"
+  done
+done

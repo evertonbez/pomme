@@ -1,0 +1,23 @@
+#!/bin/bash
+
+# pomme:summary=Pick packages from the Fedora repositories with fzf and install them with dnf
+# Tab marks several; the preview shows each package's description.
+
+fzf_args=(
+  --multi
+  --preview 'dnf -q --cacheonly info {1} 2>/dev/null || dnf -q info {1}'
+  --preview-label='alt-p: descrição, alt-j/k: rolar, tab: marcar vários'
+  --preview-label-pos='bottom'
+  --preview-window 'down:65%:wrap'
+  --bind 'alt-p:toggle-preview'
+  --bind 'alt-d:preview-half-page-down,alt-u:preview-half-page-up'
+  --bind 'alt-k:preview-up,alt-j:preview-down'
+  --color 'pointer:green,marker:green'
+)
+
+echo "Carregando a lista de pacotes..."
+pkg_names=$(dnf -q repoquery --available --latest-limit=1 --qf '%{name}\n' 2>/dev/null | sort -u | fzf "${fzf_args[@]}")
+[[ -n $pkg_names ]] || exit 130
+
+mapfile -t packages <<<"$pkg_names"
+sudo dnf install -y "${packages[@]}"

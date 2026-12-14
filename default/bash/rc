@@ -1,0 +1,7 @@
+: "${POMME_PATH:=$HOME/.local/share/pomme}"
+source "$POMME_PATH/default/bash/envs"
+source "$POMME_PATH/default/bash/shell"
+source "$POMME_PATH/default/bash/aliases"
+source "$POMME_PATH/default/bash/functions"
+source "$POMME_PATH/default/bash/init"
+[[ $- == *i* ]] && bind -f "$POMME_PATH/default/bash/inputrc"

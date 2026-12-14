@@ -1,0 +1,8 @@
+#!/bin/bash
+
+# pomme:summary=Print the Omarchy release pomme is based on
+# pomme:hidden=true
+# Omarchy apps such as Aether check `omarchy version` (4.5 or later) before
+# they run; pomme tracks Omarchy 4.6.1, which this reports.
+
+echo "4.6.1"

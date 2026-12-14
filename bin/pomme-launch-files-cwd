@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# pomme:summary=Launch the file manager in the focused terminal's directory
+
+exec setsid uwsm-app -- nautilus --new-window "$(pomme-cmd-terminal-cwd)"

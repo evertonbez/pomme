@@ -1,0 +1,94 @@
+{
+  "bar": {
+    "background": "opaque",
+    "layout": {
+      "center": [
+        {
+          "format": "dddd HH:mm",
+          "formatAlt": "d 'de' MMMM yyyy",
+          "id": "pomme.clock",
+          "verticalFormat": "HH\n—\nmm"
+        }
+      ],
+      "centerBegin": [
+        {
+          "id": "pomme.indicators"
+        }
+      ],
+      "centerEnd": [],
+      "left": [
+        {
+          "id": "pomme.menu"
+        },
+        {
+          "id": "pomme.workspaces"
+        }
+      ],
+      "right": [
+        {
+          "id": "pomme.agent"
+        },
+        {
+          "id": "pomme.tray"
+        },
+        {
+          "id": "io.github.flyingbasshot.sshdrops"
+        },
+        {
+          "barMode": "Memory",
+          "id": "harshith.system-monitor"
+        },
+        {
+          "id": "pomme.keyboard-layout"
+        },
+        {
+          "id": "pomme.bluetooth"
+        },
+        {
+          "id": "pomme.audio"
+        },
+        {
+          "id": "pomme.network"
+        },
+        {
+          "id": "pomme.monitor"
+        },
+        {
+          "id": "pomme.power"
+        }
+      ],
+      "tray": []
+    },
+    "position": "top"
+  },
+  "cloneSourceRestores": [
+    "io.github.braudel-s.lock-clock"
+  ],
+  "disabledPlugins": [
+    "pomme.agents",
+    "pomme.local-models",
+    "pomme.voice",
+    "pomme.reminders",
+    "pomme.dev-gallery",
+    "pomme.tailscale",
+    "pomme.dropbox",
+    "pomme.elsewhen",
+    "pomme.weather",
+    "pomme.fingerprint",
+    "pomme.recoverykey",
+    "pomme.remote-session",
+    "pomme.disk-speedtest",
+    "pomme.camera",
+    "pomme.lock"
+  ],
+  "idle": {
+    "lock": 300,
+    "screensaver": 0
+  },
+  "plugins": [
+    {
+      "id": "io.github.braudel-s.lock-clock"
+    }
+  ],
+  "version": 1
+}

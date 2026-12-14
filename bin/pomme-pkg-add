@@ -1,0 +1,10 @@
+#!/bin/bash
+
+# pomme:summary=Install packages that are missing (dnf)
+# pomme:args=<package>...
+
+missing=()
+for pkg in "$@"; do
+  rpm -q --whatprovides "$pkg" &>/dev/null || missing+=("$pkg")
+done
+(( ${#missing[@]} == 0 )) || sudo dnf install -y "${missing[@]}"

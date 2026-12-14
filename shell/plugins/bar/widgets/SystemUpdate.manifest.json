@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "pomme.system-update",
+  "name": "Pomme update",
+  "version": "1.0.0",
+  "author": "Pomme",
+  "description": "Indicates available Pomme updates",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "SystemUpdate.qml"
+  },
+  "barWidget": {
+    "displayName": "Pomme update",
+    "description": "Indicates available Pomme updates",
+    "category": "System",
+    "allowMultiple": false
+  }
+}

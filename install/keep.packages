@@ -1,0 +1,13 @@
+# Fase 6: dependências do GNOME que o pomme usa e não devem sair junto
+tuned
+tuned-ppd
+google-noto-emoji-fonts
+gdouros-symbola-fonts
+gettext
+dmidecode
+cpp
+kernel-tools
+hdparm
+switcheroo-control
+gnome-keyring
+gcr

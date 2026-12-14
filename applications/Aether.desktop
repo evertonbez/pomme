@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Name=Aether
+Comment=Crie temas a partir de um papel de parede
+Exec=aether
+Terminal=false
+Type=Application
+Icon=aether
+Categories=Utility;Settings;
+StartupNotify=true

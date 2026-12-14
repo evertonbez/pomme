@@ -1,0 +1,9 @@
+#!/bin/bash
+
+# pomme:summary=Launch the editor (Neovim in the terminal when present)
+
+if command -v nvim >/dev/null; then
+  exec pomme-launch-tui nvim "$@"
+else
+  exec setsid uwsm-app -- gnome-text-editor "$@"
+fi

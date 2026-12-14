@@ -1,0 +1,10 @@
+#!/bin/bash
+
+# pomme:summary=Launch a floating terminal with the Pomme presentation wrapper
+# pomme:args=<command>
+
+cmd="$*"
+# Cancellation (130) closes the window without a Done/Failed prompt.
+presentation_script="pomme-show-logo; $cmd; code=\$?; if (( code != 130 )); then pomme-show-done \$code; fi"
+
+exec setsid uwsm-app -p OOMPolicy=continue -- xdg-terminal-exec --app-id=org.pomme.terminal --title=Pomme -e bash -c "$presentation_script"

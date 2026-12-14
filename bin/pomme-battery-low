@@ -1,0 +1,17 @@
+#!/bin/bash
+
+# pomme:summary=Send the low battery warning notification and run battery-low hooks.
+# pomme:args=<percentage>
+# pomme:hidden=true
+
+set -euo pipefail
+
+if (($# != 1)); then
+  echo "Usage: pomme-battery-low <percentage>" >&2
+  exit 1
+fi
+
+level=$1
+
+pomme-notification-send -g 󱐋 -u normal "$(pomme-i18n battery.lowTitle)" "$(pomme-i18n battery.lowBody "$level")" -i battery-caution -t 30000
+pomme-hook battery-low "$level"

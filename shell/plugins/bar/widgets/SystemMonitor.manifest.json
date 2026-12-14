@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "pomme.system-monitor",
+  "name": "System monitor",
+  "version": "1.0.0",
+  "author": "Pomme",
+  "description": "CPU and memory use, click opens btop",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "SystemMonitor.qml"
+  },
+  "barWidget": {
+    "displayName": "System monitor",
+    "description": "CPU and memory use, click opens btop",
+    "category": "System",
+    "defaultSection": "right",
+    "allowMultiple": false
+  }
+}

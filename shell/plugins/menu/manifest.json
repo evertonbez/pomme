@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "pomme.menu",
+  "name": "Pomme menu",
+  "version": "1.0.0",
+  "author": "Pomme",
+  "description": "Quickshell-powered Pomme command menu",
+  "kinds": [
+    "menu",
+    "bar-widget"
+  ],
+  "keepLoaded": true,
+  "entryPoints": {
+    "menu": "Menu.qml",
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Pomme menu",
+    "description": "Launches the Pomme menu",
+    "category": "Compositor",
+    "allowMultiple": false
+  }
+}

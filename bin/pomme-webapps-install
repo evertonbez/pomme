@@ -1,0 +1,18 @@
+#!/bin/bash
+
+# pomme:summary=Install pomme's app launchers and web apps into the app menu
+
+data="${XDG_DATA_HOME:-$HOME/.local/share}"
+dest="$data/applications"
+mkdir -p "$dest"
+cp "$POMME_PATH"/applications/*.desktop "$dest/"
+
+# The web apps' own icons, for the Original icon set (Papercraft and Arcade
+# draw their own over these, in the theme's colors).
+icons="$data/icons/hicolor/256x256/apps"
+mkdir -p "$icons"
+cp "$POMME_PATH"/applications/icons/*.png "$icons/"
+gtk-update-icon-cache -q -t "$data/icons/hicolor" 2>/dev/null || true
+
+update-desktop-database "$dest" 2>/dev/null || true
+echo "$(ls "$POMME_PATH"/applications/*.desktop | wc -l) atalhos instalados em $dest"

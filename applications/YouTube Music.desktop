@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Name=YouTube Music
+Exec=pomme-launch-webapp https://music.youtube.com/
+StartupWMClass=chrome-music.youtube.com__-Default
+Terminal=false
+Type=Application
+Icon=youtube-music
+StartupNotify=true

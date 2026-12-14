@@ -1,0 +1,5 @@
+export POMME_PATH="$HOME/.local/share/pomme"
+# compat/bin: omarchy-* names for Omarchy 4 community plugins (pomme-compat-setup)
+export PATH="$POMME_PATH/bin:$POMME_PATH/compat/bin:$HOME/.local/bin:$PATH:$HOME/.local/share/mise/shims"
+export OMARCHY_PATH="$POMME_PATH"
+export TERMINAL=xdg-terminal-exec

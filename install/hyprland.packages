@@ -1,0 +1,36 @@
+# Fase 1: Hyprland e o mínimo para a sessão funcionar ao lado do GNOME.
+# Pacotes do COPR lionheartp/Hyprland
+hyprland
+hyprland-guiutils
+hyprpaper
+hyprpicker
+hyprsunset
+uwsm
+xdg-desktop-portal-hyprland
+quickshell
+
+# Repositórios oficiais do Fedora
+xdg-desktop-portal-gtk
+xdg-terminal-exec
+foot
+kitty
+wl-clipboard
+cliphist
+grim
+slurp
+wtype
+playerctl
+brightnessctl
+pamixer
+jq
+gum
+socat
+inotify-tools
+fzf
+btop
+libnotify
+jetbrains-mono-fonts-all
+fontawesome-fonts-all
+google-noto-color-emoji-fonts
+
+# Provisórios até o desktop Quickshell entrar (Fase 3)

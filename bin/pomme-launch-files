@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# pomme:summary=Launch the file manager
+
+exec setsid uwsm-app -- nautilus --new-window

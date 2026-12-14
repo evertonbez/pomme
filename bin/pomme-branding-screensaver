@@ -1,0 +1,28 @@
+#!/bin/bash
+
+# pomme:summary=Edit, set, or reset screensaver branding
+# pomme:group=branding
+# pomme:name=screensaver
+# pomme:args=<image|text|reset>
+# pomme:examples=pomme branding screensaver image | pomme branding screensaver text | pomme branding screensaver reset
+
+set -euo pipefail
+
+case "${1:-}" in
+image)
+  image=$(pomme-file-select --title "$(pomme-i18n branding.pickScreensaverImage)" --extensions "png svg")
+  if pomme-transcode-ascii "$image" ~/.config/pomme/branding/screensaver.txt; then
+    pomme-launch-screensaver force >/dev/null 2>&1
+  fi
+  ;;
+text)
+  pomme-launch-editor ~/.config/pomme/branding/screensaver.txt >/dev/null 2>&1 && pomme-launch-screensaver force >/dev/null 2>&1
+  ;;
+reset)
+  cp "$POMME_PATH/logo.txt" ~/.config/pomme/branding/screensaver.txt && pomme-launch-screensaver force >/dev/null 2>&1
+  ;;
+*)
+  echo "Usage: pomme-branding-screensaver <image|text|reset>" >&2
+  exit 1
+  ;;
+esac

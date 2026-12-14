@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "pomme.agent",
+  "name": "Agent",
+  "version": "1.0.0",
+  "author": "Pomme",
+  "description": "Opens Claude Code in a floating window",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "Agent.qml"
+  },
+  "barWidget": {
+    "displayName": "Agent",
+    "description": "Opens Claude Code in a floating window",
+    "category": "System",
+    "defaultSection": "right",
+    "allowMultiple": false
+  }
+}

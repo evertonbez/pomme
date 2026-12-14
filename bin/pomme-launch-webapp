@@ -1,0 +1,12 @@
+#!/bin/bash
+
+# pomme:summary=Open a URL as an app window (Chromium-based browser, --app mode)
+# pomme:args=<url>
+
+for browser in google-chrome chromium-browser chromium brave-browser; do
+  if command -v "$browser" >/dev/null; then
+    exec setsid uwsm-app -- "$browser" --app="$1" "${@:2}"
+  fi
+done
+
+exec setsid uwsm-app -- xdg-open "$1"

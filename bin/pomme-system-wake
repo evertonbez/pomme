@@ -1,0 +1,10 @@
+#!/bin/bash
+
+# pomme:summary=Wake displays and restore brightness after idle
+# pomme:group=system
+# pomme:name=wake
+# pomme:examples=pomme system wake
+
+pomme-brightness-display on
+pomme-brightness-keyboard restore
+pomme-hyprland-monitor-clamshell >/dev/null 2>&1 || true

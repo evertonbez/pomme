@@ -1,0 +1,24 @@
+#!/bin/bash
+
+# pomme:summary=Launch the default browser (--private for a private window)
+# pomme: simple version; Pomme's handles browser handoff and per-browser flags.
+
+# Read mimeapps.list only: the Hyprland-specific list names pomme-browser.desktop
+# (this launcher) as the handler, which would make it launch itself in a loop.
+desktop=$(env -u BROWSER XDG_CURRENT_DESKTOP= xdg-settings get default-web-browser 2>/dev/null)
+[[ $desktop == pomme-browser.desktop ]] && desktop=
+desktop=${desktop:-firefox.desktop}
+app=${desktop%.desktop}
+
+if [[ ${1:-} == "--private" ]]; then
+  if [[ $app == *firefox* ]]; then
+    flag="--private-window"
+  else
+    flag="--incognito"
+  fi
+  [[ $app == google-chrome ]] && app=google-chrome-stable
+  [[ $app == org.mozilla.firefox ]] && app=firefox
+  exec setsid uwsm-app -- "$app" "$flag"
+else
+  exec setsid uwsm-app -- "$desktop" "$@"
+fi

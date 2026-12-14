@@ -1,0 +1,6 @@
+#!/bin/bash
+
+# pomme:summary=Overwrite the user config for hyprsunset with the Pomme default and restart the service.
+
+pomme-refresh-config hypr/hyprsunset.conf
+pomme-restart-hyprsunset

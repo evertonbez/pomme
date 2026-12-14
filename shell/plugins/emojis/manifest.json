@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "pomme.emojis",
+  "name": "Emojis",
+  "version": "1.0.0",
+  "author": "Pomme",
+  "description": "Search, copy, and type emojis",
+  "kinds": [
+    "overlay"
+  ],
+  "entryPoints": {
+    "overlay": "Emojis.qml"
+  }
+}

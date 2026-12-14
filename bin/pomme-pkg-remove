@@ -1,0 +1,21 @@
+#!/bin/bash
+
+# pomme:summary=Pick installed packages (the ones you installed yourself) with fzf and remove them with dnf
+
+fzf_args=(
+  --multi
+  --preview 'rpm -qi {1}'
+  --preview-label='alt-p: descrição, alt-j/k: rolar, tab: marcar vários'
+  --preview-label-pos='bottom'
+  --preview-window 'down:65%:wrap'
+  --bind 'alt-p:toggle-preview'
+  --bind 'alt-d:preview-half-page-down,alt-u:preview-half-page-up'
+  --bind 'alt-k:preview-up,alt-j:preview-down'
+  --color 'pointer:red,marker:red'
+)
+
+pkg_names=$(dnf -q repoquery --userinstalled --qf '%{name}\n' 2>/dev/null | sort -u | fzf "${fzf_args[@]}")
+[[ -n $pkg_names ]] || exit 130
+
+mapfile -t packages <<<"$pkg_names"
+sudo dnf remove "${packages[@]}"

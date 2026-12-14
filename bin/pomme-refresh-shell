@@ -1,0 +1,11 @@
+#!/bin/bash
+
+# pomme:summary=Reset shell.json to Pomme defaults
+# pomme:examples=pomme refresh shell
+
+set -euo pipefail
+
+pomme-refresh-config pomme/shell.json
+pomme-bar defaults
+
+pomme-restart-shell

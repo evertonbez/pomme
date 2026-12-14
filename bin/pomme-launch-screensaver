@@ -1,0 +1,6 @@
+#!/bin/bash
+
+# pomme:summary=Launch the Pomme screensaver on every display.
+# pomme:args=[force] [options]
+
+exec /usr/lib/pomme-screensaver/pomme-screensaver "$@"

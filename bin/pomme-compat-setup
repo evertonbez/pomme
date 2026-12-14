@@ -1,0 +1,36 @@
+#!/bin/bash
+
+# pomme:summary=Let Omarchy 4 community plugins run on pomme unchanged
+# Every pomme-* command gets an omarchy-* name in $POMME_PATH/compat/bin (on
+# PATH through ~/.config/uwsm/env), and ~/.config/omarchy/plugins points at
+# ~/.config/pomme/plugins, where pomme's shell loads plugins from.
+
+set -euo pipefail
+: "${POMME_PATH:=$HOME/.local/share/pomme}"
+
+compat="$POMME_PATH/compat/bin"
+rm -rf "$compat"
+mkdir -p "$compat"
+for cmd in "$POMME_PATH"/bin/pomme-* "$POMME_PATH/bin/pomme"; do
+  name=$(basename "$cmd")
+  [[ $name == pomme-omarchy-compat ]] && continue
+  ln -s ../../bin/pomme-omarchy-compat "$compat/omarchy${name#pomme}"
+done
+
+# Plugins, and the user themes and backgrounds that Aether writes and reads.
+mkdir -p "$HOME/.config/omarchy"
+for dir in plugins themes backgrounds; do
+  mkdir -p "$HOME/.config/pomme/$dir"
+  [[ -e $HOME/.config/omarchy/$dir ]] || ln -s "../pomme/$dir" "$HOME/.config/omarchy/$dir"
+done
+
+# Lock-screen clones (clonedFrom omarchy.lock) authenticate through Omarchy's
+# PAM service name and read the theme state from Omarchy's state folder.
+if [[ -f /etc/pam.d/pomme-lock-password && ! -e /etc/pam.d/omarchy-lock-password ]]; then
+  sudo ln -s pomme-lock-password /etc/pam.d/omarchy-lock-password
+fi
+state="${XDG_STATE_HOME:-$HOME/.local/state}"
+if [[ ! -e $state/omarchy/current ]]; then
+  mkdir -p "$state/omarchy"
+  ln -s ../pomme/current "$state/omarchy/current"
+fi

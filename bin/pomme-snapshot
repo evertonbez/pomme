@@ -1,0 +1,30 @@
+#!/bin/bash
+
+# pomme:summary=Create or list btrfs snapshots of the system and home (snapper)
+# pomme:args=create [description] | list
+
+case ${1:-list} in
+  create)
+    desc=${2:-}
+    if [[ -z $desc ]]; then
+      read -rp "Descrição do snapshot: " desc
+    fi
+    desc=${desc:-manual}
+    for config in root home; do
+      sudo snapper -c "$config" create --description "$desc" --print-number |
+        sed "s/^/$config: snapshot #/"
+    done
+    ;;
+  list)
+    for config in root home; do
+      echo "==> $config"
+      sudo snapper -c "$config" list
+      echo
+    done
+    read -rsn1 -p "Pressione qualquer tecla para fechar..."
+    ;;
+  *)
+    echo "Uso: pomme-snapshot create [descrição] | list" >&2
+    exit 1
+    ;;
+esac

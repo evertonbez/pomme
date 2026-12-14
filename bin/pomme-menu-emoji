@@ -1,0 +1,6 @@
+#!/bin/bash
+# pomme:summary=Launch emojis
+# pomme:group=menu
+# pomme:examples=pomme menu emoji
+
+pomme-shell shell toggle pomme.emojis

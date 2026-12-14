@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# pomme:summary=Toggles the window gaps globally between no gaps and the default.
+
+pomme-hyprland-toggle window-no-gaps

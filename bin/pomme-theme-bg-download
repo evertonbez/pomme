@@ -1,0 +1,24 @@
+#!/bin/bash
+
+# pomme:summary=Download a theme's wallpapers from Omarchy's public repository
+# pomme:args=<theme-name>...
+# The Omarchy 4 themes ship without wallpapers (on Arch they come in a
+# separate package). They land in ~/.config/pomme/backgrounds/<theme>/,
+# which pomme-theme-set already reads.
+
+api="https://api.github.com/repositories/994093166/contents/themes"
+
+for theme in "$@"; do
+  dest="$HOME/.config/pomme/backgrounds/$theme"
+  urls=$(curl -fsSL "$api/$theme/backgrounds?ref=master" | jq -r '.[]? | select(.type == "file") | .download_url')
+  if [[ -z $urls ]]; then
+    echo "Sem papéis de parede para $theme" >&2
+    continue
+  fi
+  mkdir -p "$dest"
+  while read -r url; do
+    file="$dest/${url##*/}"
+    [[ -f $file ]] || curl -fsSL -o "$file" "$url"
+  done <<<"$urls"
+  echo "$theme: $(ls "$dest" | wc -l) imagens"
+done

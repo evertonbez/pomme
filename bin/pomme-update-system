@@ -1,0 +1,23 @@
+#!/bin/bash
+
+# pomme:summary=Update the whole system: dnf packages, Flatpak apps and mise tools
+set -e
+
+echo "==> Pacotes do Fedora (dnf)"
+sudo dnf upgrade --refresh -y
+
+echo
+echo "==> Apps Flatpak"
+flatpak update -y
+
+if command -v mise >/dev/null; then
+  echo
+  echo "==> Ferramentas do mise (Node, Claude Code...)"
+  mise upgrade --yes || true
+fi
+
+# dnf needs-restarting -r exits 1 when a reboot is needed.
+if command -v dnf >/dev/null && ! dnf needs-restarting -r &>/dev/null; then
+  echo
+  echo "O kernel ou bibliotecas do sistema mudaram: reinicie quando puder."
+fi

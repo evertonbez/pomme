@@ -1,0 +1,55 @@
+# Hyprland global shortcuts the Pomme shell registers, one per line: a menu
+# route to toggle, a panel plugin to toggle, a volume or brightness key, or an
+# argument-free IPC call as target.method. A binding written as o.bind(keys,
+# description, { menu = "theme" }), { panel = "pomme.emojis" },
+# { audio = "raise" }, { brightness = "raise" } or { ipc = "media.next" }
+# dispatches the matching shortcut straight to the shell, with no process to
+# spawn per keypress. Anything missing here still binds, through the
+# pomme-menu, pomme-shell, pomme-audio-output-volume or
+# pomme-brightness-display command instead.
+menu root
+menu apps
+menu capture
+menu toggle
+menu hardware
+menu system
+menu background
+menu theme
+menu share
+menu reminder-set
+menu learn.keybindings
+panel pomme.clipboard
+panel pomme.emojis
+panel pomme.audio
+panel pomme.bluetooth
+panel pomme.monitor
+panel pomme.clock
+panel pomme.elsewhen
+panel pomme.network
+panel pomme.power
+panel pomme.agents
+audio raise
+audio lower
+audio mute-toggle
+brightness raise
+brightness lower
+ipc media.playPause
+ipc media.next
+ipc media.previous
+ipc notifications.act
+ipc notifications.dismissOne
+ipc notifications.dismissAll
+ipc notifications.invokeLast
+ipc notifications.keyboard
+ipc notifications.showHistory
+ipc notifications.toggleDnd
+ipc pomme.dock.apps
+panelAt right:1
+panelAt right:2
+panelAt right:3
+panelAt right:4
+panelAt right:5
+panelAt right:6
+panelAt right:7
+panelAt right:8
+panelAt right:9

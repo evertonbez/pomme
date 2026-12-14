@@ -1,0 +1,19 @@
+#!/bin/bash
+
+# pomme:summary=Open Claude Code in ~/Work, with the pomme skills linked
+# pomme:args=[claude args...]
+# Opens as a centered floating window (org.pomme.agent, default/hypr/apps/system.lua),
+# ready to maintain the system. Any arguments go to claude.
+
+work="$HOME/Work"
+mkdir -p "$work"
+
+claude=$(command -v claude || echo "$HOME/.local/share/mise/shims/claude")
+if [[ ! -x $claude ]]; then
+  pomme-notification-send "Claude Code não está instalado" "Instale com: mise use -g claude@latest"
+  exec pomme-launch-terminal --dir="$work"
+fi
+
+pomme-agent-skills-link >/dev/null 2>&1 || true
+
+exec pomme-launch-terminal --app-id=org.pomme.agent --dir="$work" -- "$claude" "$@"

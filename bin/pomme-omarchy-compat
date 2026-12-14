@@ -1,0 +1,15 @@
+#!/bin/bash
+
+# pomme:summary=Run an omarchy-* command from a community plugin as its pomme-* twin
+# pomme:hidden=true
+# compat/bin/omarchy-<name> links here (see pomme-compat-setup): the call runs
+# pomme-<name>, with plugin and shell ids such as "omarchy.menu" renamed to
+# "pomme.menu" so the shell recognises them.
+
+name=$(basename -- "$0")
+target="pomme${name#omarchy}"
+args=()
+for arg in "$@"; do
+  args+=("${arg//omarchy./pomme.}")
+done
+exec "$target" "${args[@]}"

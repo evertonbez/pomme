@@ -1,0 +1,9 @@
+#!/bin/bash
+
+# pomme:summary=greetd's automatic login at boot: start Hyprland and lock it at once
+# The disk password already proved who is at the machine, so boot skips the
+# login screen and lands on pomme's lock screen instead (installed to
+# /usr/local/bin by install/login.sh; see etc/greetd/config.toml).
+
+touch "$XDG_RUNTIME_DIR/pomme-lock-on-start"
+exec uwsm start -- hyprland-uwsm.desktop

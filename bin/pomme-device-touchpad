@@ -1,0 +1,6 @@
+#!/bin/bash
+
+# pomme:summary=Enable, disable, or toggle the touchpad
+# pomme:args=[on|off|toggle]
+
+exec pomme-toggle-input-device touchpad "${1:-toggle}"

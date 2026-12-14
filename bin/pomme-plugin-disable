@@ -1,0 +1,24 @@
+#!/bin/bash
+
+# pomme:summary=Disable a shell plugin
+# pomme:group=plugin
+# pomme:args=<id>
+
+set -euo pipefail
+
+fail() {
+  echo "pomme-plugin-disable: $*" >&2
+  exit 1
+}
+
+if [[ ${1:-} == "-h" || ${1:-} == "--help" ]]; then
+  echo "Usage: pomme plugin disable <id>"
+  exit 0
+fi
+
+id="${1:-}"
+[[ -n $id ]] || fail "plugin id is required"
+
+result=$(pomme-shell shell setPluginEnabled "$id" false)
+[[ $result == "ok" ]] ||
+  fail "plugin '$id' is not known; run: pomme-shell shell rescanPlugins"

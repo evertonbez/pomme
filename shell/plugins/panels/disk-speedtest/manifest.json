@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "pomme.disk-speedtest",
+  "name": "Disk speed test",
+  "version": "1.0.0",
+  "author": "Pomme",
+  "description": "Live disk write and read speed dials. Summon with: pomme-shell shell summon pomme.disk-speedtest",
+  "kinds": [
+    "panel"
+  ],
+  "entryPoints": {
+    "panel": "Panel.qml"
+  }
+}

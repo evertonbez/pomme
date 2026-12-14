@@ -1,0 +1,11 @@
+#!/bin/bash
+
+# pomme:summary=Toggle screensaver availability
+
+pomme-toggle screensaver-off
+
+if pomme-toggle-enabled screensaver-off; then
+  pomme-notification-send -g 󱄄 "$(pomme-i18n screensaver.disabled)"
+else
+  pomme-notification-send -g 󱄄 "$(pomme-i18n screensaver.enabled)"
+fi

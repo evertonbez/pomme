@@ -1,0 +1,8 @@
+#!/bin/bash
+
+# pomme:summary=Toggle single-window square aspect ratio.
+
+case $(pomme-hyprland-toggle single-window-aspect-ratio) in
+  on) pomme-notification-send -g  "$(pomme-i18n window.squareOn)" ;;
+  off) pomme-notification-send -g  "$(pomme-i18n window.squareOff)" ;;
+esac

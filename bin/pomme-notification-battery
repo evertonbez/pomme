@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# pomme:summary=Show the current battery status notification
+
+pomme-notification-send -g 󰁹 -u low "$(pomme-battery-status)"

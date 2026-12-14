@@ -1,0 +1,14 @@
+#!/bin/bash
+
+# pomme:summary=Overwrite all the user Hyprland Lua configs in ~/.config/hypr with the Pomme defaults.
+
+pomme-refresh-config hypr/.luarc.json
+pomme-refresh-config hypr/autostart.lua
+pomme-refresh-config hypr/bindings.lua
+pomme-refresh-config hypr/input.lua
+pomme-refresh-config hypr/looknfeel.lua
+pomme-refresh-config hypr/hyprland.lua
+pomme-refresh-config hypr/monitors.lua
+
+mkdir -p ~/.local/state/pomme/toggles/hypr
+cp "$POMME_PATH/default/hypr/toggles/flags.lua" ~/.local/state/pomme/toggles/hypr/

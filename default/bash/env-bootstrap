@@ -1,0 +1,84 @@
+# Single source of truth for POMME_PATH + PATH adjustments. Sourced by:
+#   /etc/profile.d/pomme.sh                 (system login shells)
+#   /etc/skel/.bashrc                         (interactive shells)
+#   /usr/share/uwsm/env.d/10-pomme          (Hyprland session via uwsm)
+#   $HOME/.local/share/pomme/default/bash/envs      (bash rc chain; SSH/non-login)
+
+# /etc/pomme.conf is written by pomme-dev-link and reset by
+# pomme-dev-unlink. When absent, force the packaged default instead of
+# preserving a stale inherited value.
+if [ -f /etc/pomme.conf ]; then
+  . /etc/pomme.conf
+  : "${POMME_PATH:=$HOME/.local/share/pomme}"
+else
+  POMME_PATH=$HOME/.local/share/pomme
+fi
+export POMME_PATH
+
+# Only prepend in dev-link mode. On a production install, the binaries are
+# already on PATH as /usr/bin/pomme-* via the pomme package — prepending
+# $HOME/.local/share/pomme/bin would just be noise.
+if [ "$POMME_PATH" != $HOME/.local/share/pomme ]; then
+  case ":$PATH:" in
+    *":${POMME_PATH%/}/bin:"*) ;;
+    *) PATH="${POMME_PATH%/}/bin${PATH:+:$PATH}" ;;
+  esac
+fi
+
+# The subscription account dispatchers for claude, codex and grok must precede
+# real tool directories inherited from a parent shell, so scripts follow account
+# switches without Bash functions. mise's command wrappers did this once; that
+# directory is dropped wherever an older session left it. mise's shims go just
+# ahead of the system directories, as in the uwsm session, so a version pinned
+# with mise wins in login shells too while anything a parent put first stays first.
+pomme_wrapper_dir="$HOME/.local/state/pomme/agent-accounts/bin"
+pomme_old_wrapper_dir="${MISE_DATA_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/mise}/command-wrappers/bin"
+pomme_shims_dir="$HOME/.local/share/mise/shims"
+pomme_wrapper_path=$pomme_wrapper_dir
+pomme_shims_placed=0
+if [ -n "${PATH:-}" ]; then
+  pomme_remaining_path=$PATH
+  while :; do
+    pomme_path_entry=${pomme_remaining_path%%:*}
+    case "$pomme_path_entry" in
+      "$pomme_wrapper_dir" | "$pomme_old_wrapper_dir" | "$pomme_shims_dir") ;;
+      /usr/local/sbin | /usr/local/bin | /usr/sbin | /usr/bin | /sbin | /bin)
+        if [ "$pomme_shims_placed" = 0 ]; then
+          pomme_wrapper_path="$pomme_wrapper_path:$pomme_shims_dir"
+          pomme_shims_placed=1
+        fi
+        pomme_wrapper_path="$pomme_wrapper_path:$pomme_path_entry"
+        ;;
+      *) pomme_wrapper_path="$pomme_wrapper_path:$pomme_path_entry" ;;
+    esac
+    case "$pomme_remaining_path" in
+      *:*) pomme_remaining_path=${pomme_remaining_path#*:} ;;
+      *) break ;;
+    esac
+  done
+fi
+if [ "$pomme_shims_placed" = 0 ]; then
+  pomme_wrapper_path="$pomme_wrapper_path:$pomme_shims_dir"
+fi
+PATH=$pomme_wrapper_path
+unset pomme_wrapper_dir pomme_old_wrapper_dir pomme_shims_dir pomme_wrapper_path pomme_shims_placed pomme_remaining_path pomme_path_entry
+
+# Arch's ROCm packages keep their commands in /opt/rocm/bin, which rocm-core's
+# /etc/profile.d/rocm.sh adds only for login shells.
+if [ -d /opt/rocm/bin ]; then
+  export ROCM_PATH="${ROCM_PATH:-/opt/rocm}"
+  case ":$PATH:" in
+    *":/opt/rocm/bin:"*) ;;
+    *) PATH="${PATH:+$PATH:}/opt/rocm/bin" ;;
+  esac
+fi
+
+# ~/.local/bin is appended, so system binaries keep precedence over it. Keep
+# this order in sync with the PAM PATH line from install/config/ssh-command-path.sh,
+# which covers SSH commands that run no shell setup at all.
+case ":$PATH:" in
+  *":$HOME/.local/bin:"*) ;;
+  *) PATH="${PATH:+$PATH:}$HOME/.local/bin" ;;
+esac
+export PATH
+_POMME_ENV_BOOTSTRAPPED=1

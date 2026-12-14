@@ -1,0 +1,12 @@
+# Gerado por bin/pomme-compat-setup em cada máquina
+compat/
+
+# Cópias de referência do Omarchy e do Omadora (não fazem parte do pomme)
+omarchy-quattro/
+omadora-master/
+
+__pycache__/
+*.pyc
+*:Zone.Identifier
+*.bak-*
+.DS_Store

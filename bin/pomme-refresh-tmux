@@ -1,0 +1,6 @@
+#!/bin/bash
+
+# pomme:summary=Overwrite the user tmux config with the Pomme default and reload tmux.
+
+pomme-refresh-config tmux/tmux.conf
+pomme-restart-tmux

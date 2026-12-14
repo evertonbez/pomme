@@ -1,0 +1,10 @@
+#!/bin/bash
+
+# pomme:summary=Remove installed packages (dnf)
+# pomme:args=<package>...
+
+installed=()
+for pkg in "$@"; do
+  rpm -q "$pkg" &>/dev/null && installed+=("$pkg")
+done
+(( ${#installed[@]} == 0 )) || sudo dnf remove -y "${installed[@]}"

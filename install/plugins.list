@@ -1,0 +1,8 @@
+# Plugins da comunidade (marketplace do Omarchy 4) usados no pomme.
+# Formato: <id do plugin> <repositório git>. Instalados por install/plugins.sh;
+# o lugar de cada um na barra vem de config/pomme/shell.json.
+# Atenção: plugins que substituem a tela de bloqueio (clonedFrom omarchy.lock)
+# só devem ser ativados com a tela desbloqueada.
+harshith.system-monitor https://github.com/Harshith292002/omarchy-system-monitor.git
+io.github.braudel-s.lock-clock https://github.com/Braudel-S/omarchy-lock-clock.git
+io.github.flyingbasshot.sshdrops https://github.com/FlyingBassHot/omarchy-sshdrops.git

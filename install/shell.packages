@@ -1,0 +1,14 @@
+# Fase 3: o que o desktop Quickshell e seus comandos usam.
+quickshell
+python3-gobject
+wf-recorder
+qrencode
+ImageMagick
+ddcutil
+upower
+NetworkManager
+bluez
+libxkbcommon-utils
+
+# Bluetooth: agente que aceita o pareamento (o GNOME fazia isso)
+bluez-tools

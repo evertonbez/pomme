@@ -1,0 +1,16 @@
+#!/bin/bash
+
+# pomme:summary=Lock the session as soon as the shell is up, after an automatic login
+# Runs from autostart on every session start; does nothing unless
+# pomme-autologin-session left its marker.
+
+marker="$XDG_RUNTIME_DIR/pomme-lock-on-start"
+[[ -f $marker ]] || exit 0
+rm -f "$marker"
+
+for _ in $(seq 1 150); do
+  if pomme-shell lock status >/dev/null 2>&1; then
+    exec pomme-system-lock
+  fi
+  sleep 0.2
+done

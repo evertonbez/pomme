@@ -1,0 +1,15 @@
+#!/bin/bash
+
+# pomme:summary=Search Flathub with fzf and install the chosen apps
+
+echo "Carregando os apps do Flathub..."
+picked=$(flatpak remote-ls --app --columns=application,name,description flathub 2>/dev/null |
+  sort -t$'\t' -k2,2f |
+  fzf --multi --delimiter=$'\t' --with-nth=2,3,1 \
+    --header='Enter: instalar   tab: marcar vários' \
+    --color 'pointer:green,marker:green' |
+  cut -f1)
+[[ -n $picked ]] || exit 130
+
+mapfile -t apps <<<"$picked"
+flatpak install -y --noninteractive flathub "${apps[@]}"

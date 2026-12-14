@@ -1,0 +1,14 @@
+#!/bin/bash
+
+# pomme:summary=Check and install firmware updates with fwupd (LVFS)
+
+if ! command -v fwupdmgr >/dev/null; then
+  sudo dnf install -y fwupd
+fi
+
+fwupdmgr refresh --force || true
+if fwupdmgr get-updates; then
+  fwupdmgr update
+else
+  echo "Nenhuma atualização de firmware disponível."
+fi

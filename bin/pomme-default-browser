@@ -1,0 +1,56 @@
+#!/bin/bash
+
+# pomme:summary=Set the default browser for Pomme and XDG handlers
+# pomme:args=[chromium|chrome|brave|brave-origin|edge|firefox|zen|ladybird]
+# pomme:examples=pomme default browser firefox | pomme default browser brave
+
+installing=false
+if [[ ${1:-} == "--install" ]]; then
+  installing=true
+  shift
+fi
+
+if (($# == 0)); then
+  current_browser=$(pomme-cmd-default-browser)
+  case "$current_browser" in
+  chromium.desktop) echo "chromium" ;;
+  google-chrome.desktop) echo "chrome" ;;
+  brave-browser.desktop) echo "brave" ;;
+  brave-origin.desktop) echo "brave-origin" ;;
+  microsoft-edge.desktop) echo "edge" ;;
+  firefox.desktop | org.mozilla.firefox.desktop) echo "firefox" ;;
+  zen.desktop) echo "zen" ;;
+  org.ladybird.Ladybird.desktop) echo "ladybird" ;;
+  *) echo "$current_browser" ;;
+  esac
+  exit 0
+fi
+
+case "$1" in
+chromium) browser="chromium"; command="chromium-browser"; desktop_id="chromium-browser.desktop"; name="Chromium"; glyph= ;;
+chrome) browser="chrome"; command="google-chrome-stable"; desktop_id="google-chrome.desktop"; name="Chrome"; glyph=󰊯 ;;
+brave) browser="brave"; command="brave"; desktop_id="brave-browser.desktop"; name="Brave"; glyph=󰖟 ;;
+brave-origin) browser="brave-origin"; command="brave-origin"; desktop_id="brave-origin.desktop"; name="Brave Origin"; glyph=󰖟 ;;
+edge) browser="edge"; command="microsoft-edge-stable"; desktop_id="microsoft-edge.desktop"; name="Edge"; glyph=󰇩 ;;
+firefox) browser="firefox"; command="firefox"; desktop_id="firefox.desktop"; name="Firefox"; glyph=󰈹 ;;
+zen) browser="zen"; command="zen-browser"; desktop_id="zen.desktop"; name="Zen"; glyph=󰖟 ;;
+ladybird) browser="ladybird"; command="ladybird"; desktop_id="org.ladybird.Ladybird.desktop"; name="Ladybird"; glyph= ;;
+*)
+  echo "Usage: pomme-default-browser <chromium|chrome|brave|brave-origin|edge|firefox|zen|ladybird>"
+  exit 1
+  ;;
+esac
+
+# pomme: no browser installers here (Install > Package or Flatpak); the menu
+# only lists browsers that are already installed.
+if pomme-cmd-missing "$command"; then
+  pomme-notification-send -g $glyph "$name não está instalado"
+  exit 1
+fi
+
+# xdg-settings checks what it set by reading the handler back, which the
+# desktop-specific list would answer with pomme-browser.desktop, so it must
+# only see mimeapps.list, where the browser itself is kept.
+env -u BROWSER XDG_CURRENT_DESKTOP= xdg-settings set default-web-browser "$desktop_id" || exit 1
+
+pomme-notification-send -g $glyph "$(pomme-i18n default.browserSet "$name")"

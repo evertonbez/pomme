@@ -1,0 +1,6 @@
+#!/bin/bash
+
+# pomme:summary=Detect whether this machine was installed for no region in particular (docs/regions.md).
+# pomme:hidden=true
+
+[[ $(pomme-region) == "global" ]]

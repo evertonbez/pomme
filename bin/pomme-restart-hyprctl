@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# pomme:summary=Reload the Hyprland config
+
+hyprctl reload >/dev/null 2>&1 || true

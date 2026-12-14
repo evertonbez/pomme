@@ -1,0 +1,6 @@
+#!/bin/bash
+
+# pomme:summary=Returns true if hyprsunset is running.
+# pomme:hidden=true
+
+pgrep -u "$USER" -x hyprsunset >/dev/null

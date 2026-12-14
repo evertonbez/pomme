@@ -1,0 +1,8 @@
+#!/bin/bash
+
+# pomme:summary=Succeed when every named package is installed (rpm)
+# pomme:args=<package>...
+
+for pkg in "$@"; do
+  rpm -q --whatprovides "$pkg" &>/dev/null || exit 1
+done

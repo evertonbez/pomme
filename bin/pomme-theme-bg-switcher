@@ -1,0 +1,36 @@
+#!/bin/bash
+
+# pomme:summary=Open the Pomme background switcher
+# pomme:group=theme
+# pomme:name=bg-switcher
+# pomme:aliases=pomme background
+
+print_rows=false
+if [[ ${1:-} == "--print-rows" ]]; then
+  print_rows=true
+  shift
+fi
+
+theme_name=$(cat "$HOME/.local/state/pomme/current/theme.name" 2>/dev/null)
+current_background=$(readlink -f "$HOME/.local/state/pomme/current/background" 2>/dev/null)
+
+if [[ $print_rows == "true" ]]; then
+  exec pomme-menu-images \
+    --lazy-thumbnails \
+    --print-rows \
+    --selected "$current_background" \
+    "$HOME/.local/state/pomme/current/theme/backgrounds" \
+    "$HOME/.config/pomme/backgrounds/$theme_name"
+else
+  pomme-menu-images \
+    --selected "$current_background" \
+    "$HOME/.local/state/pomme/current/theme/backgrounds" \
+    "$HOME/.config/pomme/backgrounds/$theme_name"
+  status=$?
+
+  if (( status == 3 )); then
+    pomme-notification-send "$(pomme-i18n theme.noBackground)" -t 2000
+  fi
+
+  exit "$status"
+fi

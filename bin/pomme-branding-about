@@ -1,0 +1,28 @@
+#!/bin/bash
+
+# pomme:summary=Edit, set, or reset About branding
+# pomme:group=branding
+# pomme:name=about
+# pomme:args=<image|text|reset>
+# pomme:examples=pomme branding about image | pomme branding about text | pomme branding about reset
+
+set -euo pipefail
+
+case "${1:-}" in
+image)
+  image=$(pomme-file-select --title "$(pomme-i18n branding.pickAboutImage)" --extensions "png svg")
+  if pomme-transcode-ascii "$image" ~/.config/pomme/branding/about.txt --width 54 --height 26; then
+    pomme-launch-about >/dev/null 2>&1
+  fi
+  ;;
+text)
+  pomme-launch-editor ~/.config/pomme/branding/about.txt >/dev/null 2>&1 && pomme-launch-about >/dev/null 2>&1
+  ;;
+reset)
+  cp "$POMME_PATH/icon.txt" ~/.config/pomme/branding/about.txt && pomme-launch-about >/dev/null 2>&1
+  ;;
+*)
+  echo "Usage: pomme-branding-about <image|text|reset>" >&2
+  exit 1
+  ;;
+esac

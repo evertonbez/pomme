@@ -1,0 +1,6 @@
+#!/bin/bash
+
+# pomme:summary=Check if a toggle is enabled (flag file exists)
+# pomme:args=<flag-name>
+
+[[ -f "$HOME/.local/state/pomme/toggles/$1" ]]

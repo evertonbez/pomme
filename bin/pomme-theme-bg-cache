@@ -1,0 +1,10 @@
+#!/bin/bash
+
+# pomme:summary=Cache background switcher thumbnails for the current theme
+
+theme_name=$(cat "$HOME/.local/state/pomme/current/theme.name" 2>/dev/null)
+
+pomme-menu-images \
+  --cache-only \
+  "$HOME/.local/state/pomme/current/theme/backgrounds" \
+  "$HOME/.config/pomme/backgrounds/$theme_name"

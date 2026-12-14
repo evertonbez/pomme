@@ -1,0 +1,9 @@
+#!/bin/bash
+
+# pomme:summary=Succeed when any named package is not installed (rpm)
+# pomme:args=<package>...
+
+for pkg in "$@"; do
+  rpm -q --whatprovides "$pkg" &>/dev/null || exit 0
+done
+exit 1

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Name=Zoom
+Exec=pomme-launch-webapp https://app.zoom.us/wc
+StartupWMClass=chrome-app.zoom.us__wc_home-Default
+Terminal=false
+Type=Application
+Icon=zoom
+StartupNotify=true
+MimeType=x-scheme-handler/zoommtg;x-scheme-handler/zoomus
